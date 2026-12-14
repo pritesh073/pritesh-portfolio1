@@ -1,0 +1,511 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Interactive AI Chatbot Playground — Pritesh Pravin Surve</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="5c955d356419bcd5===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#FFC174',
+        'on-primary': '#472A00',
+        'primary-container': '#F59E0B',
+        'on-primary-container': '#2A1700',
+        'secondary': '#F0BD82',
+        'on-secondary': '#472A00',
+        'secondary-container': '#62400F',
+        'on-secondary-container': '#FFDDB8',
+        'background': '#121315',
+        'on-background': '#E3E2E4',
+        'surface': '#121315',
+        'surface-container-lowest': '#0D0E10',
+        'surface-container-low': '#1B1C1E',
+        'surface-container': '#1F2022',
+        'surface-container-high': '#292A2C',
+        'surface-container-highest': '#343537',
+        'on-surface': '#E3E2E4',
+        'on-surface-variant': '#C7C6C9',
+        'outline': '#919093',
+        'outline-variant': '#303032',
+        'success': '#6EE7B7',
+        'on-success': '#022C22',
+        'success-container': '#064E3B',
+        'on-success-container': '#D1FAE5',
+        'error': '#FFB4AB',
+        'on-error': '#690005',
+        'error-container': '#93000A',
+        'on-error-container': '#FFDAD6',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Outfit"', 'sans-serif'],
+        'headline': ['"Outfit"', 'sans-serif'],
+        'title': ['"Geist"', 'sans-serif'],
+        'body': ['"Geist"', 'sans-serif'],
+        'label': ['"Geist"', 'sans-serif'],
+        'mono': ['"Geist Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['52px', { lineHeight: '58px', letterSpacing: '-1px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['34px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', fontWeight: '600' }],
+        'body-lg': ['17px', { lineHeight: '28px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&amp;family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary-container selection:text-on-primary-container">
+
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Top Header -->
+    <header class="sticky top-0 z-30 bg-surface border-b border-outline-variant">
+      <div class="max-w-5xl mx-auto px-page-margin h-16 flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-md">
+          <a href="../portfolio/PriteshSurvePortfolio.html" class="inline-flex items-center gap-gutter-xs rounded-full bg-surface-container border border-outline-variant px-3 py-1.5 font-label text-label-lg text-on-surface-variant hover:border-primary hover:text-primary transition-colors duration-state-change" data-design-text-token="label-lg">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+            <span>Portfolio</span>
+          </a>
+          <div class="flex items-center gap-gutter-sm">
+            <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-primary-container text-on-primary-container font-mono text-mono-sm" data-design-text-token="mono-sm">AI</span>
+            <h1 class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">AI Chatbot Playground</h1>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-gutter-sm">
+          <span class="hidden sm:inline-flex items-center gap-gutter-xs rounded-full bg-secondary-container text-on-secondary-container px-3 py-1 font-mono text-mono-sm" data-design-text-token="mono-sm">
+            <span class="material-symbols-outlined text-label-lg" aria-hidden="true">neurology</span>
+            <span>RAG + Agent Sandbox</span>
+          </span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Playground Workspace -->
+    <main class="flex-1 max-w-5xl w-full mx-auto px-page-margin py-gutter-xl">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+
+        <!-- Left Configuration Sidebar (4 cols) -->
+        <aside class="lg:col-span-4 flex flex-col gap-gutter-lg">
+          <!-- Agent Preset Selector -->
+          <section class="rounded-md bg-surface-container border border-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+            <header class="flex flex-col gap-gutter-xs">
+              <span class="font-mono text-mono-sm text-primary uppercase" data-design-text-token="mono-sm">Agent Preset</span>
+              <h2 class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">Select Workflow</h2>
+            </header>
+
+            <div class="flex flex-col gap-gutter-sm" role="radiogroup" aria-label="AI Agent Presets">
+              <button type="button" data-agent-btn="base24" aria-pressed="true" class="text-left rounded-md bg-surface-container-high border border-primary p-gutter-md flex flex-col gap-gutter-xs transition-colors duration-state-change">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Base24 QA &amp; RAG Agent</span>
+                  <span class="material-symbols-outlined text-primary text-title-md" aria-hidden="true">database</span>
+                </div>
+                <p class="font-mono text-mono-sm text-primary" data-design-text-token="mono-sm">n8n · LLM APIs · Pinecone</p>
+              </button>
+
+              <button type="button" data-agent-btn="voice" aria-pressed="false" class="text-left rounded-md bg-surface-container-low border border-outline-variant p-gutter-md flex flex-col gap-gutter-xs hover:border-primary transition-colors duration-state-change">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Multilingual Voice Booking</span>
+                  <span class="material-symbols-outlined text-on-surface-variant text-title-md" aria-hidden="true">record_voice_over</span>
+                </div>
+                <p class="font-mono text-mono-sm text-outline" data-design-text-token="mono-sm">Vapi · Zapier MCP · Excel</p>
+              </button>
+
+              <button type="button" data-agent-btn="portfolio" aria-pressed="false" class="text-left rounded-md bg-surface-container-low border border-outline-variant p-gutter-md flex flex-col gap-gutter-xs hover:border-primary transition-colors duration-state-change">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Portfolio Assistant</span>
+                  <span class="material-symbols-outlined text-on-surface-variant text-title-md" aria-hidden="true">smart_toy</span>
+                </div>
+                <p class="font-mono text-mono-sm text-outline" data-design-text-token="mono-sm">Profile · Projects · Experience</p>
+              </button>
+            </div>
+          </section>
+
+          <!-- Model & Retrieval Parameters -->
+          <section class="rounded-md bg-surface-container border border-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <span class="font-mono text-mono-sm text-primary uppercase" data-design-text-token="mono-sm">Parameters</span>
+              <span id="kb-status-badge" class="font-mono text-mono-sm text-success" data-design-text-token="mono-sm">Index Ready</span>
+            </header>
+
+            <div class="flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <label for="temp-slider" class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Temperature</label>
+                <span id="temp-value" class="font-mono text-mono-sm text-primary tabular-nums" data-design-text-token="mono-sm">0.2</span>
+              </div>
+              <input id="temp-slider" type="range" min="0" max="1" step="0.1" value="0.2" class="w-full accent-primary-container bg-surface-container-low rounded-full cursor-pointer">
+            </div>
+
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Vector Top-K Chunks</span>
+              <div class="grid grid-cols-3 gap-gutter-xs" role="group" aria-label="Top K retrieval chunks">
+                <button type="button" data-topk-btn="3" aria-pressed="false" class="rounded-sm bg-surface-container-low border border-outline-variant py-1.5 font-mono text-mono-sm text-on-surface-variant hover:border-primary" data-design-text-token="mono-sm">k = 3</button>
+                <button type="button" data-topk-btn="5" aria-pressed="true" class="rounded-sm bg-primary-container text-on-primary-container py-1.5 font-mono text-mono-sm" data-design-text-token="mono-sm">k = 5</button>
+                <button type="button" data-topk-btn="8" aria-pressed="false" class="rounded-sm bg-surface-container-low border border-outline-variant py-1.5 font-mono text-mono-sm text-on-surface-variant hover:border-primary" data-design-text-token="mono-sm">k = 8</button>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between gap-gutter-sm pt-gutter-sm border-t border-outline-variant">
+              <label for="rag-toggle" class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Strict RAG Grounding</label>
+              <input id="rag-toggle" type="checkbox" checked class="w-5 h-5 rounded-sm bg-surface-container-low border-outline-variant text-primary-container focus:ring-primary">
+            </div>
+
+            <div class="rounded-sm bg-surface-container-low border border-outline-variant p-gutter-md flex flex-col gap-gutter-xs">
+              <span class="font-mono text-mono-sm text-outline uppercase" data-design-text-token="mono-sm">Active Context</span>
+              <p id="active-context-text" class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">
+                Pinecone: base24-specs-v4 (1,240 embedded PDF chunks)
+              </p>
+            </div>
+          </section>
+        </aside>
+
+        <!-- Main Chat Playground (8 cols) -->
+        <section class="lg:col-span-8 rounded-md bg-surface-container border border-outline-variant flex flex-col">
+          <!-- Chat Header -->
+          <header class="p-gutter-lg border-b border-outline-variant flex flex-wrap items-center justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-primary text-headline-md" aria-hidden="true">forum</span>
+                <h2 id="chat-agent-title" class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Base24 QA &amp; RAG Agent</h2>
+              </div>
+              <p id="chat-agent-desc" class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+                Query ACI Base24 specifications, ISO-8583 message formats, and QA test workflows with grounded citations.
+              </p>
+            </div>
+
+            <button id="clear-chat-btn" type="button" class="inline-flex items-center gap-1.5 rounded-full bg-surface-container-high border border-outline-variant px-gutter-md py-2 font-label text-label-lg text-on-surface-variant hover:border-primary hover:text-primary transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">delete_sweep</span>
+              <span data-design-text-token="label-lg">Clear Chat</span>
+            </button>
+          </header>
+
+          <!-- Conversation Thread -->
+          <div id="chat-messages" aria-live="polite" class="p-gutter-lg flex flex-col gap-gutter-lg min-h-[420px]">
+            <!-- Initial User Message -->
+            <div class="flex justify-end">
+              <div class="max-w-xl rounded-md bg-surface-container-high border border-outline-variant px-gutter-lg py-gutter-md flex flex-col gap-gutter-xs">
+                <span class="font-mono text-mono-sm text-primary" data-design-text-token="mono-sm">You</span>
+                <p class="font-body text-body-md text-on-surface text-pretty" data-design-text-token="body-md">
+                  How should QA validate ISO-8583 Field 39 response codes during Base24 switch failover testing?
+                </p>
+              </div>
+            </div>
+
+            <!-- Initial Assistant Message -->
+            <div class="flex justify-start">
+              <div class="max-w-2xl rounded-md bg-surface-container-low border border-outline-variant px-gutter-lg py-gutter-md flex flex-col gap-gutter-md">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <span class="font-mono text-mono-sm text-primary" data-design-text-token="mono-sm">Base24 QA &amp; RAG Agent</span>
+                  <span class="font-mono text-mono-sm text-outline tabular-nums" data-design-text-token="mono-sm">5 chunks · 420ms</span>
+                </div>
+                <p class="font-body text-body-md text-on-surface text-pretty" data-design-text-token="body-md">
+                  During Base24 switch failover, QA should assert that Field 39 returns <span class="font-mono text-primary">91</span> (Issuer or Switch Inoperative) or <span class="font-mono text-primary">96</span> (System Malfunction) on timeout paths, then verify automatic recovery to <span class="font-mono text-primary">00</span> once the secondary node takes over active routing.
+                </p>
+                <div class="flex flex-wrap items-center gap-gutter-xs pt-gutter-xs border-t border-outline-variant">
+                  <span class="font-mono text-mono-sm text-outline" data-design-text-token="mono-sm">Sources:</span>
+                  <span class="inline-flex items-center rounded-full bg-surface-container border border-outline-variant px-3 py-0.5 font-mono text-mono-sm text-primary" data-design-text-token="mono-sm">Base24_Specs_Ch4.pdf · p.18</span>
+                  <span class="inline-flex items-center rounded-full bg-surface-container border border-outline-variant px-3 py-0.5 font-mono text-mono-sm text-primary" data-design-text-token="mono-sm">QA_Failover_Runbook.pdf · p.7</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Suggested Prompts + Composer -->
+          <footer class="p-gutter-lg border-t border-outline-variant bg-surface-container-low rounded-b-md flex flex-col gap-gutter-md">
+            <div id="prompt-suggestions" class="flex flex-wrap items-center gap-gutter-xs">
+              <button type="button" data-prompt-chip="Summarize Base24 ISO-8583 field 39 test cases" class="rounded-full bg-surface-container border border-outline-variant px-3 py-1 font-mono text-mono-sm text-on-surface-variant hover:border-primary hover:text-primary transition-colors duration-state-change" data-design-text-token="mono-sm">
+                Summarize Base24 field 39 tests
+              </button>
+              <button type="button" data-prompt-chip="How does the daily tester email summary workflow run?" class="rounded-full bg-surface-container border border-outline-variant px-3 py-1 font-mono text-mono-sm text-on-surface-variant hover:border-primary hover:text-primary transition-colors duration-state-change" data-design-text-token="mono-sm">
+                Daily tester email summary
+              </button>
+              <button type="button" data-prompt-chip="Explain how PDFs are chunked and indexed in Pinecone" class="rounded-full bg-surface-container border border-outline-variant px-3 py-1 font-mono text-mono-sm text-on-surface-variant hover:border-primary hover:text-primary transition-colors duration-state-change" data-design-text-token="mono-sm">
+                Pinecone PDF chunking
+              </button>
+            </div>
+
+            <form id="playground-form" class="flex flex-col sm:flex-row items-stretch sm:items-center gap-gutter-sm">
+              <label for="chat-input" class="sr-only">Ask the AI agent</label>
+              <input id="chat-input" type="text" placeholder="Ask a question about Base24 QA, voice agents, or Pritesh&#39;s AI work..." class="flex-1 rounded-full bg-surface-container border border-outline-variant px-gutter-lg py-3 font-body text-body-md text-on-surface placeholder:text-outline focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+              <button type="submit" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm rounded-full bg-primary-container text-on-primary-container px-gutter-lg py-3 font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                <span data-design-text-token="label-lg">Send</span>
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">send</span>
+              </button>
+            </form>
+          </footer>
+        </section>
+
+      </div>
+    </main>
+
+  </div>
+
+  <script>
+    (function () {
+      const agents = {
+        base24: {
+          title: 'Base24 QA & RAG Agent',
+          desc: 'Query ACI Base24 specifications, ISO-8583 message formats, and QA test workflows with grounded citations.',
+          context: 'Pinecone: base24-specs-v4 (1,240 embedded PDF chunks)',
+          prompts: [
+            { label: 'Summarize Base24 field 39 tests', text: 'Summarize Base24 ISO-8583 field 39 test cases' },
+            { label: 'Daily tester email summary', text: 'How does the daily tester email summary workflow run?' },
+            { label: 'Pinecone PDF chunking', text: 'Explain how PDFs are chunked and indexed in Pinecone' }
+          ],
+          reply: function (query, k, grounded) {
+            return {
+              text: 'Based on the indexed Base24 QA specifications, "' + query + '" maps to automated n8n retrieval across ' + k + ' vector chunks. ' + (grounded ? 'Strict RAG grounding is active, ensuring every assertion is backed by Base24 specification PDFs.' : 'Creative synthesis is enabled alongside retrieved Base24 context.'),
+              sources: ['Base24_Specs_Ch4.pdf · p.18', 'Software_Testing_Fundamentals.pdf · p.11']
+            };
+          }
+        },
+        voice: {
+          title: 'Multilingual Voice Booking',
+          desc: 'Simulate the Vapi + Zapier MCP voice assistant capturing test drive slots in English and Indian languages.',
+          context: 'Vapi Voice Flow: test-drive-en-hi-mr + Zapier MCP → MS Excel',
+          prompts: [
+            { label: 'Test Hindi/English booking', text: 'Simulate a Hindi/English test drive booking with vehicle exchange' },
+            { label: 'Zapier MCP Excel schema', text: 'What columns are logged to MS Excel via Zapier MCP?' },
+            { label: 'SMS confirmation trigger', text: 'How is the instant SMS confirmation triggered?' }
+          ],
+          reply: function (query, k, grounded) {
+            return {
+              text: 'Voice intake captured for "' + query + '": Language detected (EN/HI), purchase timeline (30 days), exchange option (Yes), and slot confirmed. Zapier MCP logged the row to MS Excel and dispatched the instant SMS confirmation.',
+              sources: ['Vapi_Multilingual_Flow.json', 'Zapier_MCP_Excel_Log']
+            };
+          }
+        },
+        portfolio: {
+          title: 'Portfolio Assistant',
+          desc: 'Ask about Pritesh Pravin Surve’s AI engineering experience, projects, and engineering background.',
+          context: 'Profile Context: Concerto Payment Systems, Vapi, Lovable AI, B.E. EXTC',
+          prompts: [
+            { label: 'Concerto AI Engineer role', text: 'What did Pritesh build as an AI Engineer at Concerto Payment Systems?' },
+            { label: 'Telecom & Civil background', text: 'How do Pritesh’s telecom and civil roles support his AI work?' },
+            { label: 'Contact & GitHub', text: 'How can I reach Pritesh for AI engineering roles?' }
+          ],
+          reply: function (query, k) {
+            return {
+              text: 'At Concerto Payment Systems (Aug 2024 – Aug 2026), Pritesh built an AI-driven QA and Base24 testing agent using n8n, LLM APIs, and Pinecone, engineered a PDF-grounded RAG knowledge base, and automated daily tester workflows. Reach him at priteshsurve73@gmail.com or 9324611532.',
+              sources: ['Experience: Concerto Payment Systems', 'Projects: Voice AI & Lovable AI']
+            };
+          }
+        }
+      };
+
+      let currentAgent = 'base24';
+      let currentK = 5;
+
+      const agentBtns = document.querySelectorAll('[data-agent-btn]');
+      const topkBtns = document.querySelectorAll('[data-topk-btn]');
+      const tempSlider = document.getElementById('temp-slider');
+      const tempValue = document.getElementById('temp-value');
+      const ragToggle = document.getElementById('rag-toggle');
+      const activeContextText = document.getElementById('active-context-text');
+      const chatAgentTitle = document.getElementById('chat-agent-title');
+      const chatAgentDesc = document.getElementById('chat-agent-desc');
+      const chatMessages = document.getElementById('chat-messages');
+      const promptSuggestions = document.getElementById('prompt-suggestions');
+      const playgroundForm = document.getElementById('playground-form');
+      const chatInput = document.getElementById('chat-input');
+      const clearChatBtn = document.getElementById('clear-chat-btn');
+
+      if (tempSlider && tempValue) {
+        tempSlider.addEventListener('input', function () {
+          tempValue.textContent = tempSlider.value;
+        });
+      }
+
+      topkBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          currentK = Number(btn.getAttribute('data-topk-btn'));
+          topkBtns.forEach(function (other) {
+            const active = other === btn;
+            other.setAttribute('aria-pressed', active ? 'true' : 'false');
+            other.classList.toggle('bg-primary-container', active);
+            other.classList.toggle('text-on-primary-container', active);
+            other.classList.toggle('bg-surface-container-low', !active);
+            other.classList.toggle('border', !active);
+            other.classList.toggle('border-outline-variant', !active);
+            other.classList.toggle('text-on-surface-variant', !active);
+          });
+        });
+      });
+
+      function renderPromptChips() {
+        if (!promptSuggestions) return;
+        const list = agents[currentAgent].prompts;
+        promptSuggestions.innerHTML = '';
+        list.forEach(function (p) {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.setAttribute('data-prompt-chip', p.text);
+          btn.setAttribute('data-design-text-token', 'mono-sm');
+          btn.className = 'rounded-full bg-surface-container border border-outline-variant px-3 py-1 font-mono text-mono-sm text-on-surface-variant hover:border-primary hover:text-primary transition-colors duration-state-change';
+          btn.textContent = p.label;
+          btn.addEventListener('click', function () {
+            if (chatInput) {
+              chatInput.value = p.text;
+              chatInput.focus();
+            }
+          });
+          promptSuggestions.appendChild(btn);
+        });
+      }
+
+      agentBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          currentAgent = btn.getAttribute('data-agent-btn');
+          const cfg = agents[currentAgent];
+          agentBtns.forEach(function (other) {
+            const active = other === btn;
+            other.setAttribute('aria-pressed', active ? 'true' : 'false');
+            other.classList.toggle('bg-surface-container-high', active);
+            other.classList.toggle('border-primary', active);
+            other.classList.toggle('bg-surface-container-low', !active);
+            other.classList.toggle('border-outline-variant', !active);
+          });
+          if (chatAgentTitle) chatAgentTitle.textContent = cfg.title;
+          if (chatAgentDesc) chatAgentDesc.textContent = cfg.desc;
+          if (activeContextText) activeContextText.textContent = cfg.context;
+          renderPromptChips();
+        });
+      });
+
+      function appendMessage(role, text, sources) {
+        if (!chatMessages) return;
+        const wrapper = document.createElement('div');
+        wrapper.className = role === 'user' ? 'flex justify-end' : 'flex justify-start';
+
+        const bubble = document.createElement('div');
+        bubble.className = role === 'user'
+          ? 'max-w-xl rounded-md bg-surface-container-high border border-outline-variant px-gutter-lg py-gutter-md flex flex-col gap-gutter-xs'
+          : 'max-w-2xl rounded-md bg-surface-container-low border border-outline-variant px-gutter-lg py-gutter-md flex flex-col gap-gutter-md';
+
+        const header = document.createElement('div');
+        header.className = 'flex items-center justify-between gap-gutter-sm';
+
+        const label = document.createElement('span');
+        label.className = 'font-mono text-mono-sm text-primary';
+        label.setAttribute('data-design-text-token', 'mono-sm');
+        label.textContent = role === 'user' ? 'You' : agents[currentAgent].title;
+        header.appendChild(label);
+
+        if (role !== 'user') {
+          const meta = document.createElement('span');
+          meta.className = 'font-mono text-mono-sm text-outline tabular-nums';
+          meta.setAttribute('data-design-text-token', 'mono-sm');
+          meta.textContent = currentK + ' chunks · 380ms';
+          header.appendChild(meta);
+        }
+
+        const body = document.createElement('p');
+        body.className = 'font-body text-body-md text-on-surface text-pretty';
+        body.setAttribute('data-design-text-token', 'body-md');
+        body.textContent = text;
+
+        bubble.appendChild(header);
+        bubble.appendChild(body);
+
+        if (sources && sources.length) {
+          const srcRow = document.createElement('div');
+          srcRow.className = 'flex flex-wrap items-center gap-gutter-xs pt-gutter-xs border-t border-outline-variant';
+          const srcLabel = document.createElement('span');
+          srcLabel.className = 'font-mono text-mono-sm text-outline';
+          srcLabel.setAttribute('data-design-text-token', 'mono-sm');
+          srcLabel.textContent = 'Sources:';
+          srcRow.appendChild(srcLabel);
+
+          sources.forEach(function (s) {
+            const chip = document.createElement('span');
+            chip.className = 'inline-flex items-center rounded-full bg-surface-container border border-outline-variant px-3 py-0.5 font-mono text-mono-sm text-primary';
+            chip.setAttribute('data-design-text-token', 'mono-sm');
+            chip.textContent = s;
+            srcRow.appendChild(chip);
+          });
+          bubble.appendChild(srcRow);
+        }
+
+        wrapper.appendChild(bubble);
+        chatMessages.appendChild(wrapper);
+      }
+
+      if (playgroundForm && chatInput) {
+        playgroundForm.addEventListener('submit', function (e) {
+          e.preventDefault();
+          const q = chatInput.value.trim();
+          if (!q) return;
+          appendMessage('user', q);
+          const grounded = ragToggle ? ragToggle.checked : true;
+          const res = agents[currentAgent].reply(q, currentK, grounded);
+          appendMessage('assistant', res.text, res.sources);
+          chatInput.value = '';
+        });
+      }
+
+      if (clearChatBtn && chatMessages) {
+        clearChatBtn.addEventListener('click', function () {
+          chatMessages.innerHTML = '';
+          appendMessage('assistant', 'Conversation cleared. Select a prompt below or type a query for ' + agents[currentAgent].title + '.', []);
+        });
+      }
+
+      renderPromptChips();
+    })();
+  </script>
+
+
+</body></html>

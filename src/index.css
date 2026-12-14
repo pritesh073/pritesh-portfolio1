@@ -1,0 +1,137 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-primary: #FFC174;
+  --color-on-primary: #472A00;
+  --color-primary-container: #F59E0B;
+  --color-on-primary-container: #2A1700;
+  --color-secondary: #F0BD82;
+  --color-on-secondary: #472A00;
+  --color-secondary-container: #62400F;
+  --color-on-secondary-container: #FFDDB8;
+  --color-background: #121315;
+  --color-on-background: #E3E2E4;
+  --color-surface: #121315;
+  --color-surface-container-lowest: #0D0E10;
+  --color-surface-container-low: #1B1C1E;
+  --color-surface-container: #1F2022;
+  --color-surface-container-high: #292A2C;
+  --color-surface-container-highest: #343537;
+  --color-on-surface: #E3E2E4;
+  --color-on-surface-variant: #C7C6C9;
+  --color-outline: #919093;
+  --color-outline-variant: #303032;
+  --color-success: #6EE7B7;
+  --color-on-success: #022C22;
+  --color-success-container: #064E3B;
+  --color-on-success-container: #D1FAE5;
+  --color-error: #FFB4AB;
+  --color-on-error: #690005;
+  --color-error-container: #93000A;
+  --color-on-error-container: #FFDAD6;
+
+  --font-display: "Outfit", sans-serif;
+  --font-headline: "Outfit", sans-serif;
+  --font-title: "Plus Jakarta Sans", sans-serif;
+  --font-body: "Plus Jakarta Sans", sans-serif;
+  --font-label: "Plus Jakarta Sans", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+
+  --spacing-gutter-xs: 4px;
+  --spacing-gutter-sm: 8px;
+  --spacing-gutter-md: 16px;
+  --spacing-gutter-lg: 24px;
+  --spacing-gutter-xl: 32px;
+  --spacing-section: 64px;
+  --spacing-page-margin: 24px;
+
+  --radius-sm: 6px;
+  --radius-DEFAULT: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+}
+
+@layer base {
+  html {
+    background-color: #121315;
+    color: #E3E2E4;
+    color-scheme: dark;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto !important;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+/* Stitch Typography Token Scale */
+.text-display-lg {
+  font-size: 52px;
+  line-height: 58px;
+  letter-spacing: -1px;
+  font-weight: 700;
+}
+.text-display-lg-mobile {
+  font-size: 32px;
+  line-height: 38px;
+  letter-spacing: -0.5px;
+  font-weight: 700;
+}
+.text-headline-lg {
+  font-size: 34px;
+  line-height: 42px;
+  letter-spacing: -0.5px;
+  font-weight: 600;
+}
+.text-headline-lg-mobile {
+  font-size: 26px;
+  line-height: 32px;
+  letter-spacing: -0.25px;
+  font-weight: 600;
+}
+.text-headline-md {
+  font-size: 24px;
+  line-height: 30px;
+  letter-spacing: -0.2px;
+  font-weight: 600;
+}
+.text-title-lg {
+  font-size: 20px;
+  line-height: 28px;
+  font-weight: 600;
+}
+.text-title-md {
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 600;
+}
+.text-body-lg {
+  font-size: 17px;
+  line-height: 28px;
+  font-weight: 400;
+}
+.text-body-md {
+  font-size: 15px;
+  line-height: 24px;
+  font-weight: 400;
+}
+.text-label-lg {
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 500;
+}
+.text-mono-sm {
+  font-size: 12px;
+  line-height: 18px;
+  letter-spacing: 0.2px;
+  font-weight: 500;
+}
